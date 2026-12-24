@@ -10,6 +10,7 @@
 <main>
     <h1>Welcome, <span sec:authentication="name">you</span></h1>
     <p>You are logged in.</p>
+    <p sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin}">Owner page</a></p>
 
     <form th:action="@{/logout}" method="post">
         <button>Log out</button>

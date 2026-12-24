@@ -19,6 +19,9 @@ public class AppUser {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
+    private String role = "USER";
+
     protected AppUser() {
     }
 
@@ -33,5 +36,13 @@ public class AppUser {
 
     public String getPassword() {
         return password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public Long getId() {
+        return id;
     }
 }

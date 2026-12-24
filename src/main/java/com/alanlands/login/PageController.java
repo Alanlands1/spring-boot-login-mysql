@@ -2,7 +2,9 @@ package com.alanlands.login;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -44,5 +46,17 @@ public class PageController {
         }
         users.save(new AppUser(username, passwordEncoder.encode(password)));
         return "redirect:/login?registered";
+    }
+
+    @GetMapping("/admin")
+    String admin(Model model) {
+        model.addAttribute("people", users.findAll());
+        return "admin";
+    }
+
+    @PostMapping("/admin/delete/{id}")
+    String delete(@PathVariable Long id) {
+        users.deleteById(id);
+        return "redirect:/admin";
     }
 }

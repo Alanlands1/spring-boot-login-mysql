@@ -14,6 +14,7 @@ public class SecurityConfig {
     SecurityFilterChain rules(HttpSecurity http) {
         http.authorizeHttpRequests(page -> page
                 .requestMatchers("/login", "/register", "/style.css", "/error").permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated());
 
         http.formLogin(login -> login

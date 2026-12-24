@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Owner page</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main class="wide">
+    <h1>Owner page</h1>
+    <p>Everyone who has an account.</p>
+    <table>
+        <tr><th>Username</th><th>Role</th><th></th></tr>
+        <tr th:each="person : ${people}">
+            <td th:text="${person.username}">ravi</td>
+            <td th:text="${person.role}">USER</td>
+            <td>
+                <form th:action="@{/admin/delete/{id}(id=${person.id})}" method="post">
+                    <button>Delete</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <a th:href="@{/}">Back</a>
+</main>
+</body>
+</html>
