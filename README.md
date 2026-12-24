@@ -4,6 +4,8 @@ The code from the Alan Lands video: your own login page, a register page, users 
 
 Spring Boot 4.2.0 · Java 17 · Spring Security · Thymeleaf · Spring Data JPA · MySQL
 
+**Part 2** (roles and an admin page that only the admin can open) is on the [`part-2` branch](https://github.com/Alanlands1/spring-boot-login-mysql/tree/part-2).
+
 ## Run it
 
 1. Start MySQL (XAMPP works).
