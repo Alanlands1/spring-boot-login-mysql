@@ -1,6 +1,6 @@
 # Spring Boot Login, Part 2: Roles and an Admin Page
 
-The code from the Alan Lands video on **role based authorization**: every user gets a role, the owner gets an admin page, and Spring Security locks that page so only the admin can open it.
+The code from the Alan Lands video [Spring Boot Role Based Authorization in 11 Min](https://youtu.be/pgeZNOB7avY): every user gets a role, the owner gets an admin page, and Spring Security locks that page so only the admin can open it.
 
 Spring Boot 4.2.0 · Java 17 · Spring Security · Thymeleaf · Spring Data JPA · MySQL
 
